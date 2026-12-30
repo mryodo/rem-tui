@@ -2,8 +2,9 @@ module reminders-tui
 
 go 1.27.4
 
+require charm.land/bubbletea/v2 v2.4.2
+
 require (
-	charm.land/bubbletea/v2 v2.4.2 // indirect
 	github.com/bits-and-blooms/bitset v1.24.6 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
 	github.com/charmbracelet/ultraviolet v0.0.0-20261229025949-248a43a2084f // indirect

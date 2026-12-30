@@ -1,35 +1,29 @@
 package main
 
 import (
+	tea "charm.land/bubbletea/v2"
 	"fmt"
 	"os"
-	tea "charm.land/bubbletea/v2"
 )
 
 // Model represents the state of the application
 type model struct {
-	choices    []string
-	cursor     int
-	selected   map[int]struct{}
-	terminal   tea.Terminal
-	commands   []tea.Cmd
-	messages   []tea.Msg
+	choices  []string
+	cursor   int
+	selected map[int]struct{}
 }
 
 // initialModel returns the initial state of the application
 func initialModel() model {
 	return model{
-		choices: []string{"Buy carrots", "Buy celery", "Buy kohlrabi"},
+		choices:  []string{"Buy carrots", "Buy celery", "Buy kohlrabi"},
 		selected: make(map[int]struct{}),
 	}
 }
 
 // Init returns the initial command to run
 func (m model) Init() tea.Cmd {
-	// Enable synchronized output (Mode 2026) for modern terminals
-	if m.terminal.SupportsMode2026() {
-		return tea.EnableMode2026()
-	}
+	// Bubble Tea v2 detects and enables synchronized output (Mode 2026) itself.
 	return nil
 }
 
@@ -87,4 +81,3 @@ func main() {
 		os.Exit(1)
 	}
 }
-
